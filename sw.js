@@ -1,5 +1,5 @@
 // Change this number every time the app is updated, so phones pick up the new version.
-const CACHE = 'survival-v13';
+const CACHE = 'survival-v14';
 const FILES = ['./', './index.html', './manifest.webmanifest', './map.json', './bible-1.json', './bible-2.json'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
