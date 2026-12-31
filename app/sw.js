@@ -1,6 +1,6 @@
 // Change this number every time the app is updated.
-const CACHE = 'survapp-v1';
-const FILES = ['./', './manifest.webmanifest', '../map.json', '../bible-1.json', '../bible-2.json'];
+const CACHE = 'survapp-v2';
+const FILES = ['./', './manifest.webmanifest', './icon-180.png', './icon-192.png', '../map.json', '../bible-1.json', '../bible-2.json'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
