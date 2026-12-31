@@ -1,15 +1,28 @@
-// Change this number every time the app is updated, so phones pick up the new version.
-const CACHE = 'survival-v16';
-const FILES = ['./', './index.html', './manifest.webmanifest', './map.json', './bible-1.json', './bible-2.json'];
+// Change this number every time the app is updated.
+const CACHE = 'survival-v17';
+const FILES = ['./', './manifest.webmanifest', './map.json', './bible-1.json', './bible-2.json'];
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys()
-    .then(ks => Promise.all(ks.filter(k => k.startsWith('survival-') && k !== CACHE).map(k => caches.delete(k))))
+    .then(ks => Promise.all(ks.filter(k => k.startsWith(CACHE.replace(/\d+$/, '')) && k !== CACHE).map(k => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
+// The page itself: get the newest one if there's signal, but never wait more than 2.5 seconds. Everything else: use the saved copy.
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
-  e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(r => r || fetch(e.request)));
+  const saved = () => caches.open(CACHE).then(c => c.match(e.request, { ignoreSearch: true }));
+  if (e.request.mode !== 'navigate') return e.respondWith(saved().then(r => r || fetch(e.request)));
+  e.respondWith(new Promise(done => {
+    const old = () => saved().then(r => r || caches.open(CACHE).then(c => c.match('./')));
+    const t = setTimeout(() => old().then(r => r && done(r)), 2500);
+    fetch(e.request, { cache: 'no-cache' }).then(r => {
+      clearTimeout(t);
+      if (!r.ok) return old().then(o => done(o || r));
+      const copy = r.clone();
+      caches.open(CACHE).then(c => c.put('./', copy));
+      done(r);
+    }).catch(() => { clearTimeout(t); old().then(o => done(o || Response.error())); });
+  }));
 });
