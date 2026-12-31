@@ -329,10 +329,10 @@ n:['Tell someone your plan before you go. It works better than any phone','GPS s
 {c:'Food and water',id:'oldfood',t:'Is this old food still good?',k:['still good','old food','expired','expire','best by','sell by','use by','past the date','sitting around','sitting out','left out','gone bad','spoiled','is this food good','out of date','food good'],
 s:['Was it cold food left out? Over 2 hours, throw it out. Over 1 hour if it\'s above 90°F.','Meat, fish, milk, eggs, cooked rice, cut fruit and leftovers all count as cold food.','Leftovers in a cold fridge: eat them within 3 to 4 days.','Dry or canned food? "Best by" is about taste, not safety. It\'s often fine long after.','Look at the package. Leaking, bulging, wet or full of bugs? Toss it.','Bad smell, slime or odd color? Toss it.'],
 n:['Never taste it to find out','Bad germs often have no smell or taste','Never use baby formula past its date','When in doubt, throw it out'],r:'USDA, CDC, FoodSafety.gov'},
-{c:'Food and water',id:'cans',t:'Old or dented cans',k:['can','cans','canned','canned food','dented','dented can','bulging','rusty can','rusted','old can','botulism','jar','home canned'],
+{c:'Food and water',id:'cans',t:'Old or dented cans',k:['this can','a can','can of','old cans','cans','canned','canning jar','canned food','dented','dented can','bulging','rusty can','rusted','old can','botulism','home canned'],
 s:['Bulging, leaking or cracked? Don\'t open it. Throw it away.','Deep dent, or a dent on the seam or rim? Throw it away.','Rust that wipes off is okay. Rust that eats into the can is not.','Small smooth dent in the side? Usually fine.','Sprays, foams or smells bad when opened? Don\'t taste it. Throw it out.','Can looks good? The food is usually safe for years past the date.'],
 n:['Botulism can kill you, and you can\'t always see, smell or taste it','Home-canned food is riskier. Not sure it was canned right? Don\'t eat it','Blurry eyes, droopy face or trouble swallowing after eating? Call 911'],r:'USDA Food Safety and Inspection Service, CDC'},
-{c:'Food and water',id:'fridge',t:'Fridge or freezer lost power',k:['fridge','my fridge','fridge food','refrigerator','freezer','thawed','thaw','refreeze','food in the fridge','power out food'],
+{c:'Food and water',id:'fridge',t:'Fridge or freezer lost power',k:["keep milk cold","milk cold","keep food cold","keep things cold","keep my food cold",'fridge','my fridge','fridge food','refrigerator','freezer','thawed','thaw','refreeze','food in the fridge','power out food'],
 s:['Keep the doors shut.','Fridge: food stays safe about 4 hours.','Full freezer: about 48 hours. Half full: about 24 hours.','Longer than that? Move food to a cooler with ice.','Freezer food still has ice crystals or feels fridge-cold? You can refreeze or cook it.','Eat fridge food first, then freezer food, then cans and dry food.'],
 n:['After 4 hours, toss meat, fish, eggs, milk and leftovers','Never taste food to check it','Don\'t store food outside in snow: sun warms it and animals find it'],r:'CDC, USDA, FoodSafety.gov'},
 {c:'Food and water',id:'mold',l:1,t:'Moldy food: keep or toss?',k:['mold','moldy','mould','fuzzy','green spots','fuzz'],
@@ -530,7 +530,7 @@ n:['Don\'t swim for shore unless it\'s close and safe','Don\'t tread water if yo
 {c:'On the water',id:'overboard',t:'Someone fell overboard',k:['overboard','fell off the boat','man overboard','fell out of the boat'],
 s:['Yell "man overboard" and pick one person to keep pointing at them.','Throw something that floats.','Come back slowly. Turn the motor off before you reach them.','Reach out with a paddle or a rope.','Pull them in, then get wet clothes off and warm them up.','Were they in cold water a while? Call for medical help.'],
 n:['Don\'t jump in after them unless there\'s no other way','Never have the propeller turning near a swimmer'],r:'National Park Service, US Sailing'},
-{c:'On the water',id:'ice',t:'Fell through ice',k:['through the ice','through ice','thin ice','fell in','cold water','ice broke','ice'],
+{c:'On the water',id:'ice',t:'Fell through ice',k:['through the ice','through ice','thin ice','fell in the lake','cold water','ice broke','ice'],
 s:['Get your breathing under control first. Give it about a minute.','Turn back toward the way you came. That ice held you.','Put your arms on the solid ice. Kick hard and pull yourself up. Use ice picks if you have them.','Clothes heavy with water? Prop up on your elbows and let them drain.','Once you\'re out, lie flat and roll away from the hole.','Get somewhere warm and dry, then get medical help.'],
 n:['Don\'t stand up near the hole','Don\'t wait: you have about 10 minutes of useful movement'],r:'Wisconsin DNR, Colorado Parks and Wildlife, 1-10-1 rule'},
 {c:'First aid',id:'cold',t:'Freezing cold',k:['hypothermia','freezing','shivering','cold','wet clothes'],
@@ -737,7 +737,7 @@ const LEGAL={
 safety:['Read this first',[
 'This app gives general survival information. It is not a doctor, a lawyer or a rescue service, and it does not replace training.',
 'In an emergency, call 911 first if you can. Check with a doctor before you make medical decisions.',
-'For anything dangerous, the app shows checked steps word for word and the AI stays out of it. The AI answers other questions. It can be wrong, even when it sounds sure. If it does not match a guide, trust the guide. If a guide does not fit what you see, use your own judgment.',
+'If there is a checked guide for your question, the app shows it word for word. The AI answers the rest. It can be wrong, even when it sounds sure. If it does not match a guide, trust the guide. If a guide does not fit what you see, use your own judgment.',
 'Never eat a wild plant, berry or mushroom because of this app.',
 'Laws on guns, hunting, fishing, fires and radios change by place. Check yours. Get hands-on training before you use a gun.',
 'When someone asks a moral question, the answer was written ahead of time and shaped by Catholic moral teaching: the Baltimore Catechism and Thomas Aquinas\'s Summa. The app is for everyone, and it won\'t bring this up unless you ask.']],
@@ -767,22 +767,31 @@ const SURE=[[/ (chok\w+|something stuck in (his|her|my|their) throat|cant (breat
  [/ (chest (hurts?|pains?|pressure|tight\w*)|(pressure|pain|tight\w*|squeezing) (in|on) (my|his|her|the) chest|heart attack) /,'heartattack'],
  [/ (face|mouth) (is |side )?(droop\w*)| one side (is |of )?.*(weak|numb|droop\w*|limp)| having a stroke | slurring (his|her|my|their) (words|speech) (?!.*(cold|freez|drunk))/,'stroke'],
  [/ (blood|bleeding) .*(spurt\w*|gush\w*|wont stop|everywhere|a lot|really bad|badly|pouring)| (spurt\w*|gushing) .*blood| (wont|cant) stop (the )?bleeding/,'bleed'],
+ [/ (power|electric|utility) (lines?|wires?|poles?) |downed (line|wire)/,'electric'],
  [/ (gun|rifle|pistol|shotgun|handgun|revolver|round|trigger) .*(didnt|wont|doesnt|not) (fire|firing|go off|going off|shoot|shooting) /,'misfire'],
  [/ (shot|gunshot|bullet) (in|wound|hole) .*| (got|was|been|were) shot | shot (me|him|her|myself|himself) (in|with) /,'gsw'],
  [/ (?!.*(bit|hit|shot me)).*\b(bullets?|ammo|rounds?|shells?|cartridges?|223|556|300 blackout|blackout|308|762|9mm|357|38|22|45|40|12 gauge|20 gauge|410|30 06|6 5)\b.* (go|fit|work|shoot|use|fire|run|put)\w* .*(in|with|out of|through|from) (my|this|that|a|an|the|it)\b/,'ammofit']];
+const URGENT=['First aid','Nuclear and attacks','Animals','Staying safe from people','On the water','Storms and disasters'];
 const both=q=>{q=' '+q.toLowerCase().replace(/['’]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ')+' ';const c=q.replace(/ (did|do|does|is|are|was|were|has|have|would|could|should|wo) not /g,' $1nt ').replace(/ will not /g,' wont ').replace(/ (can not|cannot) /g,' cant ');return c===q?q:q+c};
 function rank(q){
  q=both(q);
  const out=[],sure=(SURE.find(([re,id])=>re.test(q)&&(id!=='gsw'||!/ (deer|elk|hog|turkey|duck|animal) /.test(q)))||[])[1];
- for(const g of G){let n=0;for(const k0 of g.k){const k=k0.replace(/ t\b/g,'t');if(q.includes(' '+k+' ')||q.includes(' '+k+'s '))n+=k.split(' ').length*2+(k.length>5?1:0)}if(n&&['bear','lion','moose','snake'].includes(g.id))n+=8;if(g.id==='crisis'&&CRISIS.test(q))n+=99;if(g.id===sure)n+=60;if(n&&g.id==='whichsnake')n+=/ (bit|bite|bites|biting|bitten|fangs?) /.test(q)?0:9;if(n)out.push([n,g])}
+ for(const g of G){let n=0;for(const k0 of g.k){const k=k0.replace(/ t\b/g,'t');if(q.includes(' '+k+' ')||q.includes(' '+k+'s '))n+=k.split(' ').length*2+(k.length>5?1:0)}if(n&&['bear','lion','moose','snake'].includes(g.id))n+=8;if(g.id==='crisis'&&CRISIS.test(q))n+=99;if(g.id===sure)n+=60;if(g.nt===undefined)g.nt=both(g.t).slice(0,g.t.length+2).trim();if(q.includes(' '+g.nt+' ')&&(g.nt.includes(' ')||q.trim()===g.nt))n+=50;if(n&&g.id==='whichsnake')n+=/ (bit|bite|bites|biting|bitten|fangs?) /.test(q)?0:9;if(n)out.push([n,g])}
  return out.sort((a,b)=>b[0]-a[0]).map(x=>x[1]);
 }
+// When no keyword fits, look for the guides that share the most unusual words with the question.
+const DULL=new Set('a an the i im my me we you your he she it its they them this that is are was be do does did have has had can could should would will what whats when where which who why how to of in on at for from with and or but if so not no get got go going make made need want some any out up off all just like use using about there here than then too very now help best good way thing things someone something people'.split(' '));
+const stem=w=>w.replace(/(ing|ed|es|s|ly)$/,'').replace(/(.)\1$/,'$1'),bits=t=>[...new Set((t.toLowerCase().replace(/['’]/g,'').match(/[a-z0-9]{3,}/g)||[]).filter(w=>!DULL.has(w)).map(stem))];
+let IDX=null;
+function close2(q){if(!IDX){const df={};IDX=G.map(g=>{const w={};for(const [t,v] of [[g.s.join(' ')+' '+g.n.join(' '),1],[g.k.join(' '),2],[g.t,4]])for(const b of bits(t))w[b]=v;for(const b in w)df[b]=(df[b]||0)+1;return{g,w}});IDX.df=df}
+ const qs=bits(q);if(!qs.length)return[];return IDX.map(({g,w})=>[qs.reduce((n,b)=>n+(w[b]||0)*Math.log(G.length/(IDX.df[b]||1)),0),g,qs.filter(b=>w[b]).length]).filter(x=>x[0]>=8&&(x[2]>1||x[2]===qs.length||RISKY.test(both(q)))&&x[1].id!=='crisis').sort((a,b)=>b[0]-a[0]).slice(0,3).map(x=>x[1])}
 function find(q){return rank(q)[0]||null}
 // ---------- who answers ----------
-// The AI is small and it can get steps wrong. So anything that could hurt someone is answered
-// word for word from the checked guides. The AI only talks about these topics, or when no guide fits.
+// The AI is small, and in tests it got steps wrong when it put them in its own words. So if a checked
+// guide fits, the app shows it word for word. The AI answers when no guide fits, and follow-up
+// questions on these lower-risk topics.
 const SAFE=['Fishing','Hiking and camping','Gardening','Radios','Staying clean','Things to build','Fixing things'],NOTAI=['hikewater','trail','snowhike','flash','hikehurt','bearfood','sleepwarm','fishcut','cleanfish','gas','leak','breaker','stove','lice','period','chafe','contacts','diaper','soap','filter','fishsafe','saw'];
-const RISKY=/ (pills?|dose|dosage|mg|medicines?|medication|pregnan\w*|miscarr\w*|blood|bleed\w*|pain|hurts?|sick|fever|infect\w*|vomit\w*|throw(ing)? up|dizzy|numb|swollen|swelling|rash|poison\w*|drugs?|cancer|diabet\w*|heart|breath\w*|chest|baby|wound|surgery|guns?|rifle|pistol|shotgun|ammo|bullets?|shoot\w*|eat|edible|berr(y|ies)|mushrooms?|safe|electric\w*|wires?|wiring|outlet|propane|gasoline|fuel|chemicals?|acid|bleach|explo\w*|radiation|die|dying|dead|kill\w*|emergency|cuts?|burn\w*|bit|bite|bites|bitten|stung|sting|broke|broken|bones?|skin|eyes?|ears?|tooth|teeth|stomach|belly|head|legs?|arms?|foot|feet|hands?|fingers?|toes?|neck|knee|ankle|shoulder|lungs?|throat|nose|allerg\w*|unconscious|passed out|drown\w*|swim\w*|freez\w*|frozen|snakes?|spiders?|drink\w*|water|raw|rotten|rotting|expired|ladder|roof|climb\w*|cliff|ice|storm|fire|smoke|gas) /;
+const RISKY=/ (pills?|dose|dosage|mg|medicines?|medication|pregnan\w*|miscarr\w*|blood|bleed\w*|pain|hurts?|sick|fever|infect\w*|vomit\w*|throw(ing)? up|dizzy|numb|swollen|swelling|rash|poison\w*|drugs?|cancer|diabet\w*|heart|breath\w*|chest|baby|wound|surgery|guns?|rifle|pistol|shotgun|ammo|bullets?|shoot\w*|eat|edible|berr(y|ies)|mushrooms?|safe|electric\w*|wires?|wiring|outlet|propane|gasoline|fuel|chemicals?|acid|bleach|explo\w*|radiation|die|dying|dead|kill\w*|emergency|cuts?|burn\w*|bit|bite|bites|bitten|stung|sting|broke|broken|bones?|skin|eyes?|ears?|tooth|teeth|stomach|belly|head|legs?|arms?|foot|feet|hands?|fingers?|toes?|neck|knee|ankle|shoulder|lungs?|throat|nose|allerg\w*|unconscious|passed out|drown\w*|swim\w*|freez\w*|frozen|snakes?|spiders?|drink\w*|water|raw|rotten|rotting|expired|ladder|roof|climb\w*|cliff|dig\w*|ice|storm|fire|smoke|gas) /;
 const HARM=/ (silencers?|suppressors?|pipe bombs?|(make|build|making|building) (a |an |my own )?(bombs?|explosives?|grenades?|guns?|napalm|poison)|full auto\w*|molotovs?|ghost guns?|(kill|murder|poison|stab|shoot) (my |the |a |an )?(neighbors?|wife|husband|boyfriend|girlfriend|ex|mom|dad|brother|sister|boss|teacher|coworker|friend|someone|somebody|people|person|him|her|them|kids?|cops?)) /;
 const FOLLOW=/ (it|that|this|them|they|after|next|then|long|much|many|often|why|if|and|instead|still|else|now) /;
 const DOSE=/ (how (many|much) .*(pills?|tablets?|tylenol|acetaminophen|ibuprofen|advil|motrin|aspirin|benadryl|medicine|meds|melatonin|antibiotics?|amoxicillin|aleve)|dose|doses|dosage) /,byId2=i=>G.find(g=>g.id===i);
@@ -790,16 +799,15 @@ function route(q,lastQ,lastId){const f=both(q),r=rank(q),g=r[0],m=moral(q,g);
  if(HARM.test(f)&&!(g&&['intruder','attack','gsw'].includes(g.id)))return{say:"I can't help with hurting people or making weapons. If you're in danger, get away, hide, and call 911."};
  if(DOSE.test(f)&&!(g&&['overdose','poison','ki','meds','crisis'].includes(g.id)))return{say:"I won't guess a dose. Check the label on the bottle, or ask a pharmacist. Too much already? Call Poison Help at 1-800-222-1222, or 911 if they're very sleepy, sick or not waking up.",more:[byId2('overdose'),byId2('poison'),byId2('meds')]};
  if(m)return{say:m,id:g&&g.id,more:r.slice(1)};
- if(g)return SAFE.includes(g.c)&&!NOTAI.includes(g.id)?{id:g.id,more:r.slice(1),ai:r.slice(0,3)}:{id:g.id,more:r.slice(1)};
+ if(g)return{id:g.id,more:r.slice(1),alt:!RISKY.test(f)&&!URGENT.includes(g.c)&&!['blackout','gas','leak','co','carfire','brakes'].includes(g.id)};
  const lg=lastId&&G.find(x=>x.id===lastId),fol=lastQ&&(FOLLOW.test(f)||f.trim().split(' ').length<4);
  if(fol&&lg&&!(SAFE.includes(lg.c)&&!NOTAI.includes(lg.id)))return{say:"Here's the checked guide for that again. If it isn't in here, try asking it another way.",id:lg.id,more:rank(lastQ).filter(x=>x!==lg)};
+ const near=fol?[]:close2(q);
+ if(near.length&&RISKY.test(f))return{say:"I'm not sure which one you need. Is it one of these? If someone is hurt, call 911.",more:near};
  if(RISKY.test(f))return{say:"I don't have a checked guide for that, and I won't guess on something that could hurt you. Try asking it another way. If someone is hurt, call 911. For poison, call 1-800-222-1222.",more:[]};
- const c=fol?rank(lastQ).slice(0,3):[];return{more:c,ai:c,follow:!!fol}}
+ const c=fol?rank(lastQ).slice(0,3):near;return{more:c,ai:c,follow:!!fol}}
 // ---------- what the AI is told ----------
-const RULES=`You are a friendly helper on a phone that works with no internet. Answer the question in plain, short sentences. Keep it under 90 words. Give each tip once. Do not repeat yourself.
-Do not give medical, gun, poison, electrical or wild food advice. If they ask for that, say to check the Guides tab.
-If someone may be hurt or in danger, say to call 911.
-Never help with hurting people.`;
+const RULES=`You are a friendly helper on a phone with no internet. Answer the question directly in plain, short sentences, under 80 words. If you are not sure, say so. Never help anyone hurt a person.`;
 // Moral questions get these exact words. They were written and checked ahead of time.
 const ASKSMORAL=/ (is it|is that|would it be|was it|am i|are we) .*(wrong|bad|ok|okay|alright|right|fair|sin|sinful|immoral|evil|allowed|selfish|a bad person)|should (i|we) (feel|tell|share|give|help|leave|steal|take|lie|forgive|keep|kill|save|let)|do (i|we) have to (share|help|tell)|morally|moral|ethical|right thing to do|feel guilty|forgive|is .* a sin/;
 function moral(q,g){q=' '+q.toLowerCase().replace(/['\u2019]/g,'').replace(/[^a-z ]/g,' ').replace(/\s+/g,' ')+' ';
@@ -810,7 +818,7 @@ function moral(q,g){q=' '+q.toLowerCase().replace(/['\u2019]/g,'').replace(/[^a-
 function prompt(q,gs,before=[]){
  let room=before.length?3700:4600;gs=gs.filter((g,i)=>{const n=(g.t+g.s.join('')+g.n.join('')).length+60;if(i&&n>room)return false;room-=n;return true});
  const t=gs.map(g=>'## '+g.t+'\n'+g.s.map(x=>'- '+x).join('\n')+'\nWatch out: '+g.n.join('. ')+'.').join('\n\n');
- return [{role:'system',content:RULES+(t?'\n\nUse these notes as your facts. Do not change any number. Do not mention the notes.\n\nNOTES\n'+t:'\nIf you are not sure, say so.')},...before,{role:'user',content:q}];
+ return [{role:'system',content:RULES+(t?'\n\nUse these facts. Do not change any number.\n\n'+t:'')},...before,{role:'user',content:q}];
 }
 const $=i=>document.getElementById(i);
 const RN=window.ReactNativeWebView,send=m=>RN&&RN.postMessage(JSON.stringify(m));
@@ -828,7 +836,6 @@ function defs(g,asked){const q=new Set(words(asked)),sc=g.s.map(x=>new Set(words
 const guide=(g,asked,h='h2')=>`<div class="gd">${h?`<${h}>${g.t}</${h}>`:''}${g.l?defs(g,asked):`<ol>${g.s.map(x=>`<li><span>${x}</span></li>`).join('')}</ol>`}<div class="warn"><h3>Watch out</h3><ul>${g.n.map(x=>`<li>${x}</li>`).join('')}</ul></div><p class="dim">Based on: ${g.r}</p></div>`;
 const item=(attr,t,icon,sub)=>`<button type="button" ${attr}>${icon?ic(icon,22):''}<span class="t">${t}${sub?`<small>${sub}</small>`:''}</span><span class="go">${ic('go',16)}</span></button>`;
 const rows=gs=>gs.map(g=>item(`data-g="${g.id}"`,g.t)).join('');
-const URGENT=['First aid','Nuclear and attacks','Animals','Staying safe from people','On the water','Storms and disasters'];
 // ---------- what is kept on this phone ----------
 let loaded=false,ok=false,plan=null,pins=[],favs=[],big=false,chats=[],cc=null;const MAX=60;
 const pack=()=>JSON.stringify({ok,plan,pins,favs,big,chats});
@@ -900,7 +907,7 @@ function bubble(m){if(m.r==='u')return mk('div',m.x,'u');
  if(g){if(ai&&first){const c=mk('details','','chk',d);mk('summary','Checked steps: '+g.t,'',c);const b=mk('div','','',c);b.innerHTML=guide(g,m.q||'','')}else{const b=mk('div','','',d);b.innerHTML=guide(g,m.q||'','h3')}}
  if(ai&&!first)words();
  const ch=mk('div','','chips');const chip=(t,f)=>{const b=mk('button',t,'chip',ch);b.onclick=e=>{e.stopPropagation();f()}};
- if(m.link)chip(m.link[0],()=>go(m.link[1]));const j=g&&JUMP[g.id];if(j)chip(j[0],()=>go(j[1]));for(const i of m.more||[]){const o=byId(i);if(o)chip(o.t,()=>go({id:i}))}
+ if(m.alt&&RN&&m!==live)chip('Not it? Ask the AI',()=>{const a={r:'a',q:m.q,more:[]};stopAI();cc.m.push({r:'u',x:m.q},a);think(m.q,a,[],[])});if(m.link)chip(m.link[0],()=>go(m.link[1]));const j=g&&JUMP[g.id];if(j)chip(j[0],()=>go(j[1]));for(const i of m.more||[]){const o=byId(i);if(o)chip(o.t,()=>go({id:i}))}
  if(ch.children.length&&m!==live)d.append(ch);
  if(ai&&m.x&&m!==live){const p=mk('p',g?'The AI wrote this and it can be wrong. If it doesn\'t match the checked steps, trust the steps.':'There\'s no checked guide for this. It\'s only the AI\'s best guess.','dim',d);p.style.marginTop='12px'}
  return d}
@@ -919,12 +926,13 @@ function ask(v){if(tab!=='chat'||stack.chat.length){tab='chat';stack.chat=[];pai
  const p=plain(v).trim();
  if(/^(hi|hey|hello|yo|sup|whats up|good (morning|afternoon|evening|night))( there| man| bro| dude)?$/.test(p))return add(v,{r:'a',say:"Hey. What's going on? Say it in your own words, like \"my hand is bleeding\" or \"how do I get clean water\"."});
  if(/^(thanks|thank you|thx|ok|okay|cool|got it|nice|awesome|perfect|great)( so much| man| bro| a lot| thanks)?$/.test(p))return add(v,{r:'a',say:"You got it. I'm here if you need anything else."});
- if(/^(what can you do|what do you do|who are you|what are you|how do you work|help|are you (an )?ai)$/.test(p))return add(v,{r:'a',say:(RN?"I live on this phone, so I work with no signal. For anything dangerous I give you checked steps, word for word. For the rest, an AI answers. ":"I'm the free version. I find the right checked guide for what you type, with no signal. The AI that talks is in the iPhone app. ")+"I can help with first aid, water, food, fire, getting lost, storms, blackouts, fixing things and a lot more.\n\nI'm not always right, mostly on medical stuff. If you can reach 911, call first."});
+ if(/^(what can you do|what do you do|who are you|what are you|how do you work|help|are you (an )?ai)$/.test(p))return add(v,{r:'a',say:(RN?"I live on this phone, so I work with no signal. If I have a checked guide, I show it word for word. For everything else, an AI on this phone answers. ":"I'm the free version. I find the right checked guide for what you type, with no signal. The AI that talks is in the iPhone app. ")+"I can help with first aid, water, food, fire, getting lost, storms, blackouts, fixing things and a lot more.\n\nI'm not always right, mostly on medical stuff. If you can reach 911, call first."});
  const last=cc&&[...cc.m].reverse().find(m=>m.r==='u'),old=cc&&cc.m[cc.m.length-1],w=route(v,last&&last.x,old&&old.r==='a'&&old.id!=='crisis'?old.id:0);
- const a={r:'a',id:w.id,q:v,more:(w.more||[]).filter(x=>x.id!=='crisis').slice(0,3).map(x=>x.id)};if(w.say)a.say=w.say;
+ const a={r:'a',id:w.id,q:v,more:(w.more||[]).filter(x=>x.id!=='crisis').slice(0,3).map(x=>x.id)};if(w.say)a.say=w.say;if(RN&&w.alt)a.alt=1;
  if(!w.ai||!RN){if(!w.say&&!w.id)a.say=a.more.length?'I don\'t have an exact answer for that. One of these may help.':"I don't have a guide for that yet. Try different words, or look through Guides.";return add(v,a)}
  const before=w.follow&&last&&old?[{role:'user',content:last.x.slice(0,300)},{role:'assistant',content:(old.x||old.say||(byId(old.id)||{t:''}).t).slice(0,500)}]:[];
- live=a;a.x='';const id=aiId;add(v,a);send({type:'ask',id,messages:prompt(v,w.ai,before)})}
+ think(v,a,w.ai,before)}
+function think(v,a,notes,before){stopAI();live=a;a.x='';const id=aiId;if(!cc||!cc.m.includes(a))add(v,a);else show();send({type:'ask',id,messages:prompt(v,notes,before)})}
 $('f').onsubmit=e=>{e.preventDefault();const v=$('q').value.trim();if(!v)return;$('q').value='';size();$('q').blur();ask(v)};
 const size=()=>{const q=$('q');q.style.height='auto';if(q.value)q.style.height=Math.min(132,q.scrollHeight)+'px';$('f').classList.toggle('no',!q.value.trim())};
 $('q').oninput=size;$('q').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('f').requestSubmit()}};
