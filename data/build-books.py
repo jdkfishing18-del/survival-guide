@@ -6,13 +6,22 @@ def get(u):
         try: return urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=90).read()
         except Exception as e: err = e; time.sleep(5 * (n + 1))
     raise err
-YES = re.compile(r'plumb|pipe-?fit|carpent|weld|wiring|electric|electronics?(?!Attack|War)|masonry|concrete|solder|refriger|air-?cond|heating|diesel|brake|batter(y|ies)(?!Oper)|hydraulic|machinist|lathe|hand-?tool|measuringtool|generator|paint|sheetmetal|engine(?!er)|fuelsys|coolingsys|ignition|powertrain|transmission|clutch|drainage|sewage|waterwell|roof|surveying|rigging|drafting|blueprint|knots|smallengine|steering|suspension|automotive', re.I)
-NO = re.compile(r'attack|tactic|gun|rifle|missile|demolition|explosive|mine|bomb|warfare|radar|aircraft|aviation|helicopter|artillery|weapon|combat|ammun|mortar|tank|howitzer|platoon|company|battalion|brigade|division|batteryoper|medic|nuclear|intelligence|satellite|signal|command|operator.?s|m\d+a\d', re.I)
+# Picked by hand: only books that help regular people build and fix things.
+PICK = {
+ 'UsArmyEngineerCarpentry1995': 'Army carpentry manual', 'UsArmyEngineerCarpentryI1995': 'Army carpentry course 1', 'UsArmyEngineerCarpentryIi1995': 'Army carpentry course 2', 'UsArmyEngineerCarpentryIii1995': 'Army carpentry course 3',
+ 'UsArmyEngineerBuildersHardware1992': 'Army builders hardware course', 'UsArmyEngineerDesignFormsForConcreteWall2006': 'Army concrete wall forms course',
+ 'UsArmyMechanicWheeledVehicleBrakeSystems': 'Army brake systems course', 'UsArmyMechanicWheelVehicleSteeringSystems': 'Army steering systems course', 'UsArmyMechanicWheelVehiclesFuelExhaustSystems': 'Army fuel and exhaust course',
+ 'UsArmyMechanicPrinciplesGasDieselFuelSystems': 'Army gas and diesel fuel systems course', 'UsArmyMechanicWheeledVehicleElectricalSystemsI': 'Army vehicle electrical course 1', 'UsArmyMechanicWheelVehicleElecricalSystemsIi': 'Army vehicle electrical course 2',
+ 'UsArmyMechanicWheelVehicleClutchesTransTransfer': 'Army clutch and transmission course', 'UsArmyMechanic-wheelVehDriveLinesAxlesSuspension': 'Army axles and suspension course',
+ 'UsArmyMachinistBandSawOperationsEd.8': 'Army band saw course', 'UsArmyMachinistFundamentals-machineTools1996': 'Army machine tools manual', 'UsArmyMachinistLatheOperationsEd.8': 'Army lathe course', 'UsArmyMachinistMillingMachineOperations1998': 'Army milling machine course', 'UsArmyMachinistPrecisionMeasuringGaging': 'Army precision measuring course', 'UsArmyMachinistShopSafetyEd.9': 'Army shop safety course',
+ 'UsArmyPlumbingIiWaterSupply': 'Army water supply plumbing course', 'UsArmyPlumbingIiiWasteSystems': 'Army waste plumbing course', 'UsArmyPlumbingIvPlumbingFixtures': 'Army plumbing fixtures course', 'UsArmyPlumbingPipe-fittingSewerage2001': 'Army plumbing manual', 'UsArmyPlumbingVRepairValveFixtureControlDevices': 'Army valve and fixture repair course', 'UsArmyPlumbingViClearWasteSys.Stoppages': 'Army clogged drain course',
+ 'UsArmyWeldingOperationsI': 'Army welding course 1', 'UsArmyWeldingOperationsIi': 'Army welding course 2', 'UsArmyWeldingTheory': 'Army welding theory course'}
 def files(item):
     m = json.loads(get('https://archive.org/metadata/' + item)); return [f['name'] for f in m['files'] if f['name'].endswith('_djvu.txt')]
+def base(f): return re.sub(r'_djvu\.txt$', '', f)
 def nice(f):
-    f = re.sub(r'_djvu\.txt$', '', f); f = re.sub(r'^Us(Army|Navy|Marines?|AirForce)', lambda m: {'Army': 'Army ', 'Navy': 'Navy '}.get(m[1], 'US '), f); f = re.sub(r'(?<=[a-z.])(?=[A-Z0-9])|(?<=\d)(?=[A-Z])|[-_.]', ' ', f); f = re.sub(r'\b(19|20)\d\d\b', '', f)
-    return re.sub(r'\s+', ' ', f).strip()
+    if base(f) in PICK: return PICK[base(f)]
+    m = re.search(r'Module (\d+) ?- ?(?:Introduction to )?(.*)', base(f)); return f'Navy electronics book {int(m[1])}: ' + m[2].replace('%27', "'") if m else {'navblu': 'Navy blueprint reading'}.get('navblu' if 'lueprint' in f else '', 'Navy welding handbook')
 def stem(w): return re.sub(r'(ies)$', 'y', w) if w.endswith('ies') and len(w) > 4 else re.sub(r'(ing|ed|es|s)$', '', w) if len(w) > 4 else w[:-1] if len(w) == 4 and w.endswith('s') and not w.endswith('ss') else w
 def words(t): return [stem(w) for w in re.findall(r'[a-z][a-z0-9]{2,}', t.lower())]
 def clean(t):
@@ -24,14 +33,13 @@ def clean(t):
             continue
         L = len(p); let = sum(c.isalpha() for c in p); W = p.split()
         if let / L < .7 or '....' in p or '. . .' in p or sum(len(w) < 3 for w in W) / len(W) > .42: continue
-        if re.search(r'answer (key|sheet)|review (your )?answers|select the (one )?(best|correct)|lesson .{0,30}practice exercise|subcourse|nonresident|examinee|enrollment|self-addressed', p, re.I): continue
+        if re.search(r'answer (key|sheet)|review (your )?answers|select the (one )?(best|correct)|lesson .{0,30}practice exercise|subcourse|nonresident|examinee|enrollment|self-addressed|which of the following|in answering questions|learning objective|distribution (restriction|statement)|supersedes|this (chapter|lesson|section) (introduces|covers|describes|will)|student should|after completing|upon completion|^Q\d|\bQ\d+\.|^\d+-\d+\. (what|which|when|how|who|where)\b|\bA\. .{3,80} B\. .{3,80} C\. |true or false|appendix|table of contents|army correspondence|fort (lee|knox|eustis)|aberdeen', p, re.I): continue
         out.append(p)
     return out
 chunks = []; books = []
 def add(name, text):
     head = text[:60000]
-    if not re.search(r'unlimited|public property|approved\s+for\s+public', head, re.I): print('  skipped, no public release line:', name); return
-    if re.search(r'copyright(ed)?\s+(material|19|20|\()', head, re.I): print('  note, mentions copyright:', name); return
+    if re.search(r'©|copyright(ed)?\s+(material|by|19|20|\()', text, re.I) and not re.search(r'unlimited|public property|approved\s+for\s+public', head, re.I): print('  note, mentions copyright:', name); return
     cur = ''; last = ''; n0 = len(chunks)
     for p in clean(text):
         if p.startswith('## '): last = p[3:].strip().capitalize(); continue
@@ -41,10 +49,11 @@ def add(name, text):
     if len(cur) > 200: chunks.append((len(books), last, cur))
     if len(chunks) - n0 < 6: del chunks[n0:]; print('  skipped, too little text:', name); return
     books.append(name); print('  +', name, len(chunks) - n0, flush=True)
-for item, pick in [('MManuals', lambda f: YES.search(f) and not NO.search(f)), ('NEETSModules', lambda f: not re.search(r'Module (11|12|15|18|20|23)', f))]:
-    L = [f for f in files(item) if pick(f)]; print(item, len(L), flush=True)
+for item, pick in [('MManuals', lambda f: base(f) in PICK or re.search(r'^(Us)?Navy.*(Blueprint|WeldingMaterials)', f, re.I)), ('NEETSModules', lambda f: not re.search(r'Module (11|12|15|18|20|23|24)', f))]:
+    F = files(item); L = [f for f in F if pick(f)]; print(item, len(L), flush=True)
+    if item == 'MManuals': print('not found:', [k for k in PICK if k + '_djvu.txt' not in F])
     for f in L:
-        try: add('Navy electronics: ' + re.sub(r'NEETS Module \d+ ?- ?(Introduction to )?', '', nice(f)).strip() if item == 'NEETSModules' else nice(f), get(f'https://archive.org/download/{item}/{urllib.parse.quote(f)}').decode('utf-8', 'replace'))
+        try: add(nice(f), get(f'https://archive.org/download/{item}/{urllib.parse.quote(f)}').decode('utf-8', 'replace'))
         except Exception as e: print('  failed', f, repr(e))
 # same words twice (two scans of one manual) are dropped
 seen = set(); C = []
