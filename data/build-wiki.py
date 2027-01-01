@@ -38,7 +38,7 @@ for f in fs.glob('datasets/Cyro1/enwiki_pageviews_m/**/*.parquet'):
 print('view counts', len(views), flush=True)
 # 2. the text
 files = sorted(fs.glob('datasets/HuggingFaceFW/finewiki/data/enwiki/*.parquet')); print(len(files), 'files', flush=True)
-order = heapq.nlargest(ALL * 2, views.items(), key=lambda z: z[1]); rank = {i: n for n, (i, _) in enumerate(order)}
+order = heapq.nlargest(ALL * 4, views.items(), key=lambda z: z[1]); rank = {i: n for n, (i, _) in enumerate(order)}
 art = {}
 for n, f in enumerate(files):
     with fs.open(f, block_size=16 << 20) as h:
@@ -49,18 +49,18 @@ for n, f in enumerate(files):
                 if r is None:
                     if i in views or sz < 220000: continue       # newer big articles the counts don't know
                     r = BIG * 2
-                if r >= ALL * 1.12 or BAD.search(t): continue
-                x = clean(x or '', t, 5200 if r < BIG else 900)
+                if r >= ALL * 3.4 or BAD.search(t): continue
+                x = clean(x or '', t, 5200 if r < BIG * 3.2 else 900)
                 if len(x) < 80 or BAD.search(x[:300]): continue
                 art[i] = (r, t, x)
     print(n + 1, len(art), flush=True)
-keep = sorted(art.items(), key=lambda z: z[1][0])[:ALL]; art = dict(keep); print('kept', len(art), flush=True)
+keep = sorted(art.items(), key=lambda z: z[1][0])[:ALL]; art = {i: (n, t, x if n < BIG else clean(x, t, 900)) for n, (i, (r, t, x)) in enumerate(keep)}; print('kept', len(art), flush=True)
 # 3. other names people use ("JFK", "WW2")
 other = {}
 def rows(url):
     r = gzip.GzipFile(fileobj=urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'BlackoutAI-data-build/1.0 (github.com/jdkfishing18-del/survival-guide)'})))
     for line in io.TextIOWrapper(r, 'utf-8', errors='replace'):
-        if line.startswith('INSERT INTO'): yield line
+        if line.startswith(('INSERT INTO', '(')): yield line
 try:
     main = {t.replace(' ', '_'): i for i, (r, t, x) in art.items() if r < BIG * 5}; red = {}
     for l in rows('https://dumps.wikimedia.org/enwiki/latest/enwiki-latest-redirect.sql.gz'):
