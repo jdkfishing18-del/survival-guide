@@ -1,0 +1,42 @@
+name: Build offline data
+on:
+  workflow_dispatch:
+    inputs:
+      parts: { description: 'wiki, eyes or both', default: both }
+permissions: { contents: write }
+jobs:
+  eyes:
+    if: inputs.parts != 'wiki'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env: { GH_TOKEN: '${{ github.token }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          pip install -q gguf numpy
+          B=https://huggingface.co/unsloth/Qwen3.5-2B-GGUF/resolve/main
+          curl -fsSL -o m.gguf $B/Qwen3.5-2B-Q4_K_M.gguf & curl -fsSL -o eyes16.gguf $B/mmproj-F16.gguf & wait
+          python3 data/make-eyes.py eyes16.gguf eyes.gguf && ls -l *.gguf
+          eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"; brew install -q llama.cpp > brew.log 2>&1
+          for E in eyes.gguf eyes16.gguf; do
+            llama-server -m m.gguf --mmproj $E -c 3072 --port 8080 --jinja --image-max-tokens 512 > server.log 2>&1 & P=$!
+            for i in $(seq 90); do curl -sf http://127.0.0.1:8080/health > /dev/null && break; sleep 2; done
+            echo "== $E"; node data/try-eyes.mjs || tail -30 server.log
+            kill $P; wait $P || true
+          done
+          sha256sum eyes.gguf
+          gh release view data-1 > /dev/null 2>&1 || gh release create data-1 --title "Offline data" --notes "Files the app is built with. wiki.dat: text from Wikipedia, CC BY-SA 4.0, shortened. eyes.gguf: picture reader from Qwen3.5 2B by Alibaba Cloud, Apache 2.0, made smaller."
+          gh release upload data-1 eyes.gguf --clobber
+  wiki:
+    if: inputs.parts != 'eyes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env: { GH_TOKEN: '${{ github.token }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          pip install -q pyarrow huggingface_hub
+          cd data && python3 -u build-wiki.py 60000 1000000 15000 && ls -l && sha256sum *.dat
+          gh release view data-1 > /dev/null 2>&1 || gh release create data-1 --title "Offline data" --notes "Files the app is built with. wiki.dat: text from Wikipedia, CC BY-SA 4.0, shortened. eyes.gguf: picture reader from Qwen3.5 2B by Alibaba Cloud, Apache 2.0, made smaller."
+          gh release upload data-1 wiki.dat wiki-small.dat --clobber
+          cd .. && mv data/wiki-small.dat wiki-small.dat && git config user.name "data build" && git config user.email "actions@users.noreply.github.com" && git add wiki-small.dat && git commit -m "Small Wikipedia for the web page" && git pull --rebase && git push
