@@ -22,7 +22,11 @@ def base(f): return re.sub(r'_djvu\.txt$', '', f)
 def nice(f):
     if base(f) in PICK: return PICK[base(f)]
     m = re.search(r'Module (\d+) ?- ?(?:Introduction to )?(.*)', base(f)); return f'Navy electronics book {int(m[1])}: ' + m[2].replace('%27', "'") if m else {'navblu': 'Navy blueprint reading'}.get('navblu' if 'lueprint' in f else '', 'Navy welding handbook')
-def stem(w): return re.sub(r'(ies)$', 'y', w) if w.endswith('ies') and len(w) > 4 else re.sub(r'(ing|ed|es|s)$', '', w) if len(w) > 4 else w[:-1] if len(w) == 4 and w.endswith('s') and not w.endswith('ss') else w
+def stem(w):
+    if w.endswith('ies') and len(w) > 4: return w[:-3] + 'y'
+    if len(w) > 4: w = re.sub(r'(ing|ed|es|s)$', '', w)
+    elif len(w) == 4 and w.endswith('s') and not w.endswith('ss'): w = w[:-1]
+    return w[:-1] if len(w) > 3 and w.endswith('e') else w
 def words(t): return [stem(w) for w in re.findall(r'[a-z][a-z0-9]{2,}', t.lower())]
 def clean(t):
     t = t.replace('\u00ad', '').replace('\x0c', '\n\n').replace('\x1e', '').replace('\x1f', ''); out = []
@@ -60,6 +64,9 @@ seen = set(); C = []
 for b, h, t in chunks:
     k = ' '.join(words(t)[:14])
     if k in seen: continue
+    if re.search(r'fahrenheit|glossary|preface|contents|list of|exercise|abbreviat|noncommission|figures|tables|self-check|solutions|references|index|^[a-z]{1,2} ', h, re.I) and not re.search(r'\b(remove|turn|install|place|push|replace|tighten)\b.*\b(remove|turn|install|place|push|replace|tighten)\b', t, re.I): continue
+    if re.search(r'fill in the blanks|if your responses|answers are provided|^\d+\. (define|list|state|describe|explain)\b|\b(state|list|define|identify) the\b.*\b(state|list|define|identify) the\b', t, re.I): continue
+    if len(re.findall(r'(?<=[a-z]) the \w+ (?:of|that|which|formed|used)', t)) > 5 and t.count('. ') < 4: continue   # glossary pages
     seen.add(k); C.append((b, h, t))
 post = collections.defaultdict(dict)
 for i, (b, h, t) in enumerate(C):
