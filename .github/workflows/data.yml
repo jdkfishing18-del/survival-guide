@@ -2,11 +2,11 @@ name: Build offline data
 on:
   workflow_dispatch:
     inputs:
-      parts: { description: 'wiki, eyes or both', default: both }
+      parts: { description: 'eyes, wiki, books (any of them)', default: 'wiki books' }
 permissions: { contents: write }
 jobs:
   eyes:
-    if: inputs.parts != 'wiki'
+    if: contains(inputs.parts, 'eyes')
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env: { GH_TOKEN: '${{ github.token }}' }
@@ -28,7 +28,7 @@ jobs:
           gh release view data-1 > /dev/null 2>&1 || gh release create data-1 --title "Offline data" --notes "Files the app is built with. wiki.dat: text from Wikipedia, CC BY-SA 4.0, shortened. eyes.gguf: picture reader from Qwen3.5 2B by Alibaba Cloud, Apache 2.0, made smaller."
           gh release upload data-1 eyes.gguf --clobber
   wiki:
-    if: inputs.parts != 'eyes'
+    if: contains(inputs.parts, 'wiki')
     runs-on: ubuntu-latest
     timeout-minutes: 330
     env: { GH_TOKEN: '${{ github.token }}' }
@@ -40,3 +40,14 @@ jobs:
           gh release view data-1 > /dev/null 2>&1 || gh release create data-1 --title "Offline data" --notes "Files the app is built with. wiki.dat: text from Wikipedia, CC BY-SA 4.0, shortened. eyes.gguf: picture reader from Qwen3.5 2B by Alibaba Cloud, Apache 2.0, made smaller."
           gh release upload data-1 wiki.dat wiki-small.dat --clobber
           cd .. && mv data/wiki-small.dat wiki-small.dat && git config user.name "data build" && git config user.email "actions@users.noreply.github.com" && git add wiki-small.dat && git commit -m "Small Wikipedia for the web page" && git pull --rebase && git push
+  books:
+    if: contains(inputs.parts, 'books')
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env: { GH_TOKEN: '${{ github.token }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cd data && python3 -u build-books.py && sha256sum books.dat
+          gh release upload data-1 books.dat --clobber
+          cd .. && mv data/books.dat books.dat && git config user.name "data build" && git config user.email "actions@users.noreply.github.com" && git add books.dat && git commit -m "Trade manuals" && git pull --rebase && git push
