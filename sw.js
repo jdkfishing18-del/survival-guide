@@ -1,6 +1,6 @@
 // Change this number every time the app is updated.
-const CACHE = 'survival-v21';
-const FILES = ['./', './manifest.webmanifest', './icon-180.png', './icon-192.png', './map.json','./math.js','./dict.gz','./mathpack-1.bin','./mathpack-2.bin','./mathpack-3.bin','./mathpack-4.bin', './bible-1.json', './bible-2.json'];
+const CACHE = 'survival-v22';
+const FILES = ['./', './manifest.webmanifest', './icon-180.png', './icon-192.png', './map.json','./math.js','./dict.gz','./wiki-small.dat','./books.dat','./mathpack-1.bin','./mathpack-2.bin','./mathpack-3.bin','./mathpack-4.bin', './bible-1.json', './bible-2.json'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
