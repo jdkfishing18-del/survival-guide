@@ -34,8 +34,11 @@ views = {}
 for f in fs.glob('datasets/Cyro1/enwiki_pageviews_m/**/*.parquet'):
     with fs.open(f) as h:
         for b in pq.ParquetFile(h).iter_batches(columns=['wikipedia_id', 'popularity_avg']):
-            for i, p in zip(b.column(0).to_pylist(), b.column(1).to_pylist()): views[i] = max(views.get(i, 0), p or 0)
+            for i, p in zip(b.column(0).to_pylist(), b.column(1).to_pylist()):
+                m = re.search(r'\d+$', str(i).removesuffix('.0'))      # the two lists write article numbers differently
+                if m: views[int(m[0])] = max(views.get(int(m[0]), 0), p or 0)
 print('view counts', len(views), flush=True)
+print('a few of them', list(views.items())[:3], flush=True)
 # 2. the text
 files = sorted(fs.glob('datasets/HuggingFaceFW/finewiki/data/enwiki/*.parquet')); print(len(files), 'files', flush=True)
 order = heapq.nlargest(ALL * 4, views.items(), key=lambda z: z[1]); rank = {i: n for n, (i, _) in enumerate(order)}
@@ -45,6 +48,7 @@ for n, f in enumerate(files):
         P = pq.ParquetFile(h)
         for b in P.iter_batches(batch_size=2000, columns=['page_id', 'title', 'text', 'bytes_html']):
             for i, t, x, sz in zip(*[c.to_pylist() for c in b.columns]):
+                i = int(i); seen = globals().get('seen', 0) + 1; hit = globals().get('hit', 0) + (i in views)
                 r = rank.get(i)
                 if r is None:
                     if i in views or sz < 220000: continue       # newer big articles the counts don't know
@@ -54,6 +58,7 @@ for n, f in enumerate(files):
                 if len(x) < 80 or BAD.search(x[:300]): continue
                 art[i] = (r, t, x)
     print(n + 1, len(art), flush=True)
+    if n == 0: print('matched', hit, 'of', seen, flush=True); assert hit > seen * .5, 'the lists do not match'
 keep = sorted(art.items(), key=lambda z: z[1][0])[:ALL]; art = {i: (n, t, x if n < BIG else clean(x, t, 900)) for n, (i, (r, t, x)) in enumerate(keep)}; print('kept', len(art), flush=True)
 # 3. other names people use ("JFK", "WW2")
 other = {}
